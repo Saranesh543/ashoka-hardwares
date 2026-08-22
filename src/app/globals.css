@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #0B1726;
+  --color-steel: #26384A;
+  --color-orange: #F47B20;
+  --color-orange-bright: #FF8A1F;
+  --color-off-white: #F3F1EC;
+  --color-white: #FFFFFF;
+  --color-dark: #111820;
+  --color-muted: #68727C;
+  --color-border: #D9E0E7; /* keeping a light border for contrast */
+  
+  --color-background: var(--color-off-white);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-dark);
+  
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-geist);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility glass-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility glass-nav {
+  background-color: rgba(243, 241, 236, 0.7); 
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(38, 56, 74, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(11, 23, 38, 0.05);
+}
+
+@utility glass-dark {
+  background-color: rgba(11, 23, 38, 0.65); /* navy */
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+}
+
+@utility glass-border {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+@utility glass-blur {
+  backdrop-filter: blur(20px);
+}
+
+/* NEW MORPHISM UTILITIES */
+@utility neumorphic-raised {
+  background-color: var(--color-white);
+  box-shadow:  5px 5px 10px rgba(11, 23, 38, 0.03),
+             -5px -5px 10px rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+@utility neumorphic-pressed {
+  background-color: var(--color-off-white);
+  box-shadow: inset 4px 4px 8px rgba(11, 23, 38, 0.04),
+            inset -4px -4px 8px rgba(255, 255, 255, 0.6);
+}
+
+@utility clay-featured {
+  background-color: var(--color-white);
+  border-radius: 24px;
+  box-shadow: 
+    inset -4px -4px 12px rgba(11, 23, 38, 0.05),
+    inset 4px 4px 12px rgba(255, 255, 255, 1),
+    0 10px 30px rgba(11, 23, 38, 0.08);
+  border: 1px solid rgba(255,255,255,0.5);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@utility clay-featured-dark {
+  background-color: var(--color-steel);
+  border-radius: 24px;
+  box-shadow: 
+    inset -4px -4px 12px rgba(11, 23, 38, 0.4),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.05),
+    0 10px 30px rgba(11, 23, 38, 0.3);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@utility aurora-orange {
+  background: radial-gradient(circle at center, rgba(244, 123, 32, 0.15) 0%, transparent 60%);
+  filter: blur(60px);
+}
+
+@utility aurora-navy {
+  background: radial-gradient(circle at center, rgba(11, 23, 38, 0.08) 0%, transparent 60%);
+  filter: blur(60px);
+}
+
+@utility aurora-steel {
+  background: radial-gradient(circle at center, rgba(38, 56, 74, 0.1) 0%, transparent 60%);
+  filter: blur(60px);
+}
+
+@utility section-container {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding-inline: 3rem;
   }
 }
 
-body {
-  background: var(--background);
+@media (min-width: 1024px) {
+  .section-container {
+    padding-inline: 6rem;
+  }
+}
+
+@utility grid-architectural {
+  background-image: 
+    linear-gradient(to right, rgba(38, 56, 74, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 56, 74, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+:root {
+  --background: var(--color-off-white);
+  --foreground: var(--color-dark);
+}
+
+html, body {
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base Heading Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-navy);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
